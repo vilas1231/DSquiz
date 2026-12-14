@@ -1,0 +1,2404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSE201 Data Structures MCQ Practice Quiz</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Configure Tailwind for Class-Based Dark Mode & Inter Font -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Custom scrollbar & smooth transitions */
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    pre, code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200 selection:bg-indigo-500 selection:text-white">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-3xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
+      <button onclick="goHome()" class="flex items-center gap-2.5 text-left focus:outline-none group">
+        <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-sm shadow-sm group-hover:bg-indigo-700 transition">
+          DS
+        </div>
+        <div>
+          <h1 class="font-bold text-base sm:text-lg leading-tight tracking-tight">CSE201 MCQ Prep</h1>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">BTech 3rd Sem • Units 1–5 (150 Qs)</p>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-2">
+        <!-- Theme Toggle Button -->
+        <button id="themeToggleBtn" onclick="toggleTheme()" aria-label="Toggle Dark Mode"
+          class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition min-w-[44px] min-h-[44px] flex items-center justify-center">
+          <!-- Sun Icon (shown in dark mode) -->
+          <svg id="sunIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <!-- Moon Icon (shown in light mode) -->
+          <svg id="moonIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 w-full max-w-3xl mx-auto px-4 py-5 pb-28">
+
+    <!-- ==================== VIEW 1: HOME DASHBOARD ==================== -->
+    <section id="homeView" class="space-y-6">
+
+      <!-- PDF Verification & Notice Banner -->
+      <div class="rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 p-4 text-xs sm:text-sm text-amber-900 dark:text-amber-200">
+        <div class="flex items-start gap-3">
+          <span class="text-lg leading-none mt-0.5">📋</span>
+          <div class="space-y-1">
+            <p class="font-semibold">All 150 Questions Extracted (Units 1–5)</p>
+            <p class="text-amber-800/90 dark:text-amber-300/90 leading-relaxed">
+              Your uploaded PDFs contained questions &amp; options without an answer key. Answers and explanations follow standard textbook definitions (<em>Horowitz &amp; Sahni</em> / <em>Lipschutz</em>). Minor PDF print quirks (e.g., Unit 2 Q7 <code class="px-1 py-0.5 rounded bg-amber-200/60 dark:bg-amber-900/60">top-1</code>, Unit 2 Q16 missing C/D options, Unit 2 Q26 <code class="px-1 py-0.5 rounded bg-amber-200/60 dark:bg-amber-900/60">2-1</code>) are flagged in their explanations.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Overall Progress Stats Card -->
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="font-bold text-sm uppercase tracking-wider text-slate-500 dark:text-slate-400">Your Practice Progress</h2>
+          <button onclick="openResetModal()" class="text-xs font-medium text-rose-600 dark:text-rose-400 hover:underline px-2 py-1 rounded-lg">
+            Reset Stats
+          </button>
+        </div>
+        <div class="grid grid-cols-3 gap-3 text-center">
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70">
+            <div id="statMastered" class="text-xl sm:text-2xl font-extrabold text-indigo-600 dark:text-indigo-400">0/150</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Mastered</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70">
+            <div id="statAccuracy" class="text-xl sm:text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">0%</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Accuracy</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70">
+            <div id="statIncorrect" class="text-xl sm:text-2xl font-extrabold text-rose-600 dark:text-rose-400">0</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">To Review</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Exam Modes -->
+      <div class="space-y-3">
+        <h2 class="font-bold text-base sm:text-lg px-0.5">Quick Practice &amp; Mock Tests</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <!-- Mock Test (20 Qs) -->
+          <button onclick="startQuiz('mock')"
+            class="flex items-center justify-between p-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white shadow-sm transition text-left min-h-[72px]">
+            <div>
+              <div class="font-bold text-base flex items-center gap-2">
+                <span>⏱️ Mock Test (20 Qs)</span>
+              </div>
+              <p class="text-xs text-indigo-100 mt-0.5">20 random questions across all 5 units</p>
+            </div>
+            <span class="text-xl font-bold ml-3">→</span>
+          </button>
+
+          <!-- Random Quiz (All 150 Shuffled) -->
+          <button onclick="startQuiz('random')"
+            class="flex items-center justify-between p-4 rounded-2xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800/80 border border-slate-200 dark:border-slate-800 active:scale-[0.99] shadow-sm transition text-left min-h-[72px]">
+            <div>
+              <div class="font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
+                <span>🔀 Random Quiz (150 Qs)</span>
+              </div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">All 150 questions in shuffled order</p>
+            </div>
+            <span class="text-lg font-bold text-slate-400 ml-3">→</span>
+          </button>
+
+          <!-- All Units Sequential -->
+          <button onclick="startQuiz('all')"
+            class="flex items-center justify-between p-4 rounded-2xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800/80 border border-slate-200 dark:border-slate-800 active:scale-[0.99] shadow-sm transition text-left min-h-[72px]">
+            <div>
+              <div class="font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
+                <span>📚 All Units Practice</span>
+              </div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Complete 150-question bank (Unit 1 to 5)</p>
+            </div>
+            <span class="text-lg font-bold text-slate-400 ml-3">→</span>
+          </button>
+
+          <!-- Retry Incorrect Questions -->
+          <button id="homeRetryIncorrectBtn" onclick="startQuiz('incorrect')"
+            class="flex items-center justify-between p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/30 hover:bg-rose-100 dark:hover:bg-rose-900/40 border border-rose-200 dark:border-rose-800/60 active:scale-[0.99] shadow-sm transition text-left min-h-[72px] disabled:opacity-50 disabled:pointer-events-none">
+            <div>
+              <div class="font-bold text-base text-rose-700 dark:text-rose-300 flex items-center gap-2">
+                <span>🎯 Retry Incorrect (<span id="retryCountBadge">0</span>)</span>
+              </div>
+              <p class="text-xs text-rose-600/80 dark:text-rose-400/80 mt-0.5">Practice questions you missed earlier</p>
+            </div>
+            <span class="text-lg font-bold text-rose-400 ml-3">→</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Unit-Wise Practice -->
+      <div class="space-y-3">
+        <h2 class="font-bold text-base sm:text-lg px-0.5">Unit-Wise Practice (30 Qs Each)</h2>
+        <div id="unitCardsContainer" class="space-y-2.5">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: QUIZ INTERFACE ==================== -->
+    <section id="quizView" class="hidden space-y-4">
+      <!-- Quiz Header & Progress -->
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <span id="quizModeBadge" class="inline-block text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+              Unit 1 Practice
+            </span>
+            <div class="text-sm font-semibold text-slate-700 dark:text-slate-300 mt-0.5">
+              Question <span id="currentQIndexText">1</span> of <span id="totalQCountText">30</span>
+              <span id="sourceRefBadge" class="ml-2 text-xs font-normal px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">
+                Unit 1 • Q1
+              </span>
+            </div>
+          </div>
+          <button onclick="finishQuiz()"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition min-h-[40px]">
+            Finish Quiz
+          </button>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+          <div id="quizProgressBar" class="h-full bg-indigo-600 dark:bg-indigo-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <div class="flex justify-between text-xs text-slate-500 dark:text-slate-400">
+          <span id="answeredCountText">0 answered</span>
+          <span id="liveScoreText">Score: 0</span>
+        </div>
+      </div>
+
+      <!-- Question & Options Card -->
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-sm space-y-5">
+        <!-- Question Text / Code -->
+        <div id="questionContent" class="text-base sm:text-lg font-semibold leading-relaxed text-slate-900 dark:text-slate-100">
+          <!-- Rendered dynamically -->
+        </div>
+
+        <!-- Options List (A, B, C, D) -->
+        <div id="optionsContainer" class="space-y-3">
+          <!-- Rendered dynamically -->
+        </div>
+
+        <!-- Instant Feedback & Explanation Box -->
+        <div id="feedbackBox" class="hidden rounded-xl p-4 border text-sm leading-relaxed space-y-1.5 transition-all">
+          <div id="feedbackStatus" class="font-bold text-base flex items-center gap-2"></div>
+          <p id="feedbackExplanation" class="text-slate-700 dark:text-slate-300"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: RESULTS SCREEN ==================== -->
+    <section id="resultsView" class="hidden space-y-6">
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm text-center space-y-4">
+        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 text-2xl font-bold">
+          🏆
+        </div>
+        <div>
+          <h2 id="resultModeTitle" class="text-xl sm:text-2xl font-extrabold">Quiz Completed!</h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Here is your performance breakdown</p>
+        </div>
+
+        <!-- Primary Score & Percentage -->
+        <div class="grid grid-cols-2 gap-3 max-w-md mx-auto pt-2">
+          <div class="p-4 rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-900/60">
+            <div id="resScore" class="text-2xl sm:text-3xl font-extrabold text-indigo-600 dark:text-indigo-400">0 / 30</div>
+            <div class="text-xs font-medium text-slate-600 dark:text-slate-400 mt-1">Total Score</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-100 dark:border-emerald-900/60">
+            <div id="resPercentage" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400">0%</div>
+            <div class="text-xs font-medium text-slate-600 dark:text-slate-400 mt-1">Percentage</div>
+          </div>
+        </div>
+
+        <!-- Detailed Counts -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2 text-center">
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70">
+            <div id="resTotal" class="text-lg font-bold">30</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400">Total Qs</div>
+          </div>
+          <div class="p-3 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30">
+            <div id="resCorrect" class="text-lg font-bold text-emerald-600 dark:text-emerald-400">0</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400">Correct</div>
+          </div>
+          <div class="p-3 rounded-xl bg-rose-50/70 dark:bg-rose-950/30">
+            <div id="resIncorrect" class="text-lg font-bold text-rose-600 dark:text-rose-400">0</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400">Incorrect</div>
+          </div>
+          <div class="p-3 rounded-xl bg-amber-50/70 dark:bg-amber-950/30">
+            <div id="resUnanswered" class="text-lg font-bold text-amber-600 dark:text-amber-400">0</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400">Unanswered</div>
+          </div>
+        </div>
+
+        <div class="text-xs text-slate-500 dark:text-slate-400">
+          Attempted Accuracy: <strong id="resAccuracy" class="text-slate-800 dark:text-slate-200">0%</strong>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+          <button id="resultRetryWrongBtn" onclick="retrySessionIncorrect()"
+            class="flex-1 py-3 px-4 rounded-xl font-semibold text-sm bg-rose-600 hover:bg-rose-700 text-white shadow-sm transition min-h-[48px]">
+            🎯 Retry Incorrect Questions
+          </button>
+          <button onclick="restartCurrentQuiz()"
+            class="flex-1 py-3 px-4 rounded-xl font-semibold text-sm bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition min-h-[48px]">
+            🔄 Restart Quiz
+          </button>
+          <button onclick="goHome()"
+            class="flex-1 py-3 px-4 rounded-xl font-semibold text-sm bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 transition min-h-[48px]">
+            🏠 Home
+          </button>
+        </div>
+      </div>
+
+      <!-- Review Incorrect / Unanswered Questions -->
+      <div id="reviewSection" class="space-y-3">
+        <h3 id="reviewHeading" class="font-bold text-base sm:text-lg px-0.5">Review Incorrect &amp; Unanswered Questions</h3>
+        <div id="reviewListContainer" class="space-y-3">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Sticky Bottom Navigation Bar for Quiz View -->
+  <footer id="quizBottomBar" class="hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-t border-slate-200 dark:border-slate-800 p-3">
+    <div class="max-w-3xl mx-auto flex items-center justify-between gap-3">
+      <button id="prevBtn" onclick="prevQuestion()"
+        class="flex-1 py-3 px-4 rounded-xl font-semibold text-sm bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 disabled:opacity-40 disabled:pointer-events-none transition min-h-[48px]">
+        ← Previous
+      </button>
+      <button id="nextBtn" onclick="nextQuestion()"
+        class="flex-1 py-3 px-4 rounded-xl font-semibold text-sm bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition min-h-[48px]">
+        Next →
+      </button>
+    </div>
+  </footer>
+
+  <!-- Custom Reset Confirmation Modal (No native confirm/alert) -->
+  <div id="resetModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-sm w-full p-5 shadow-xl space-y-4">
+      <h3 class="font-bold text-lg">Reset All Progress?</h3>
+      <p class="text-sm text-slate-600 dark:text-slate-400">
+        This will clear your saved accuracy stats, mastered questions, and incorrect question list. The 150-question bank will remain intact.
+      </p>
+      <div class="flex gap-2.5 pt-1">
+        <button onclick="closeResetModal()"
+          class="flex-1 py-2.5 px-4 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition min-h-[44px]">
+          Cancel
+        </button>
+        <button onclick="confirmResetProgress()"
+          class="flex-1 py-2.5 px-4 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white transition min-h-[44px]">
+          Yes, Reset
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs sm:text-sm font-medium shadow-lg transition-opacity">
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. COMPLETE VERIFIED QUESTION BANK (ALL 150 MCQs FROM UNITS 1 TO 5 PDFs)
+    // =========================================================================
+    const UNIT_META = {
+      1: { title: "Unit 1: Pointers, Arrays & Structures", short: "Pointers, Arrays & Structures" },
+      2: { title: "Unit 2: Linear Data Structures – Stacks", short: "Stacks & Recursion" },
+      3: { title: "Unit 3: Queues & Singly Linked Lists", short: "Queues & Singly Linked Lists" },
+      4: { title: "Unit 4: Circular/Doubly Linked Lists & Trees", short: "Circular/Doubly LL & Trees" },
+      5: { title: "Unit 5: BST, Expression Trees, Graphs & Hashing", short: "BST, Graphs & Hashing" }
+    };
+
+    const QUESTION_BANK = [
+      // ==================== UNIT 1 (30 Questions) ====================
+      {
+        id: "U1-Q1", unit: 1, qNo: 1,
+        question: "Which of the following is a non-primitive data structure?",
+        options: { A: "Integer", B: "Character", C: "Array", D: "float" },
+        answer: "C",
+        explanation: "Integer, character, and float are primitive data types; an array is a non-primitive linear data structure."
+      },
+      {
+        id: "U1-Q2", unit: 1, qNo: 2,
+        question: "What is the main advantage of passing a pointer to a function?",
+        options: {
+          A: "It prevents modification of variables",
+          B: "It allows the function to access and modify the original variable",
+          C: "It creates a constant variable",
+          D: "It eliminates the need for parameters"
+        },
+        answer: "B",
+        explanation: "Passing a pointer (call by reference/address) gives the function the memory address of the argument so it can directly read and modify the original variable."
+      },
+      {
+        id: "U1-Q3", unit: 1, qNo: 3,
+        question: "Which of the following is a common operation performed on a data structure?",
+        options: { A: "Compilation", B: "Traversal", C: "Linking", D: "Debugging" },
+        answer: "B",
+        explanation: "Traversal (visiting each element) is a core data structure operation alongside insertion, deletion, searching, and sorting."
+      },
+      {
+        id: "U1-Q4", unit: 1, qNo: 4,
+        question: "Which of the following correctly initializes an array with all elements set to 0?",
+        options: {
+          A: "int arr[5] = {};",
+          B: "int arr[5] = null;",
+          C: "int arr[5] = {0};",
+          D: "int arr[5] = 0;"
+        },
+        answer: "C",
+        explanation: "In standard C, `int arr[5] = {0};` sets the first element to 0 and automatically zero-initializes all remaining elements."
+      },
+      {
+        id: "U1-Q5", unit: 1, qNo: 5,
+        question: "If int arr[5] and int *ptr = arr;, what does *(ptr + 2) give?",
+        options: {
+          A: "Address of arr[2]",
+          B: "Compiler error",
+          C: "Value of arr[0] plus 2",
+          D: "Value of arr[2]"
+        },
+        answer: "D",
+        explanation: "`ptr + 2` points to the third element (`&arr[2]`), and dereferencing it with `*` yields the value `arr[2]`."
+      },
+      {
+        id: "U1-Q6", unit: 1, qNo: 6,
+        question: "What is the key difference between an array name and a pointer variable pointing to the same array?",
+        options: {
+          A: "There is no difference at all",
+          B: "The array name is a constant address; the pointer variable can be reassigned",
+          C: "The pointer variable cannot be incremented",
+          D: "The array name can be reassigned; the pointer cannot"
+        },
+        answer: "B",
+        explanation: "An array name decays to a constant pointer to its first element and cannot be reassigned (`arr++` is invalid), whereas a pointer variable can point elsewhere."
+      },
+      {
+        id: "U1-Q7", unit: 1, qNo: 7,
+        question: "What does the declaration int *arr[5]; represent?",
+        options: {
+          A: "An array of 5 pointers, each pointing to an integer",
+          B: "A pointer to an array of 5 integers",
+          C: "A 2D array of integers",
+          D: "A single pointer to 5 integers"
+        },
+        answer: "A",
+        explanation: "Because `[]` has higher precedence than `*`, `int *arr[5]` declares an array of 5 integer pointers."
+      },
+      {
+        id: "U1-Q8", unit: 1, qNo: 8,
+        question: "What happens when you access arr[10] for int arr[10]; in C?",
+        options: {
+          A: "Compiler error",
+          B: "Returns 0",
+          C: "Undefined behavior (no bounds checking)",
+          D: "Program terminates immediately with a clear error message"
+        },
+        answer: "C",
+        explanation: "Valid indices for `int arr[10]` are 0 to 9. C does not perform runtime array bounds checking, so accessing `arr[10]` causes undefined behavior."
+      },
+      {
+        id: "U1-Q9", unit: 1, qNo: 9,
+        question: "Array of pointers to strings (e.g., char *names[3] = {\"Ravi\", \"Anjali\", \"Kiran\"};) is commonly used because:",
+        options: {
+          A: "It forces all strings to be the same length",
+          B: "It allows storing strings of different lengths efficiently, without wasting memory",
+          C: "It is the only way to store strings in C",
+          D: "It automatically sorts the strings alphabetically"
+        },
+        answer: "B",
+        explanation: "Unlike a 2D `char` array with fixed row width, a ragged array of `char*` pointers allocates only the exact bytes needed for each string."
+      },
+      {
+        id: "U1-Q10", unit: 1, qNo: 10,
+        question: "How is the element at row 2, column 3 (0-indexed) accessed in a 2D array int arr[5][5];?",
+        options: { A: "arr[2,3]", B: "arr[3][2]", C: "arr[2][3]", D: "arr(2)(3)" },
+        answer: "C",
+        explanation: "In C, 2D array elements are accessed using separate square brackets for row and column: `arr[2][3]`."
+      },
+      {
+        id: "U1-Q11", unit: 1, qNo: 11,
+        question: "Which of the following operations can be performed on structures?",
+        options: {
+          A: "Arithmetic operations",
+          B: "Increment/decrement operations",
+          C: "Assignment operations",
+          D: "Bitwise operations"
+        },
+        answer: "C",
+        explanation: "Two structure variables of the same type can be copied directly using the assignment operator (`s1 = s2;`)."
+      },
+      {
+        id: "U1-Q12", unit: 1, qNo: 12,
+        question: "What is the purpose of the typedef keyword in structures?",
+        options: {
+          A: "To declare a global structure.",
+          B: "To create an alias for a structure type",
+          C: "To define the size of a structure",
+          D: "To automatically allocate memory for a structure."
+        },
+        answer: "B",
+        explanation: "`typedef` creates a shorter type alias (e.g., `Student` instead of `struct Student`)."
+      },
+      {
+        id: "U1-Q13", unit: 1, qNo: 13,
+        question: "Consider the declaration below:\n```struct Date {\n  int day;\n  int month;\n  int year;\n};\nstruct Date d;```\nWhich statement assigns 21 to day?",
+        options: { A: "d->day = 21;", B: "Date.day = 21;", C: "d.day = 21;", D: "day.d = 21;" },
+        answer: "C",
+        explanation: "Since `d` is a structure variable (not a pointer), its member is accessed using the dot (`.`) operator: `d.day = 21;`."
+      },
+      {
+        id: "U1-Q14", unit: 1, qNo: 14,
+        question: "Which of the following is NOT allowed for structure variables in C?",
+        options: {
+          A: "Assignment",
+          B: "Passing to a function",
+          C: "Returning from a function",
+          D: "Direct comparison using =="
+        },
+        answer: "D",
+        explanation: "C does not allow comparing two structs directly with `==` or `!=` due to potential padding bytes; members must be compared individually."
+      },
+      {
+        id: "U1-Q15", unit: 1, qNo: 15,
+        question: "If a structure contains an array as a member, the array can be accessed using:",
+        options: {
+          A: "Structure member operator .",
+          B: "Pointer operator * only",
+          C: "Address operator & only",
+          D: "Scope resolution operator ::"
+        },
+        answer: "A",
+        explanation: "The dot operator (`.`) accesses any member of a structure variable, including an array member (e.g., `s.arr[i]`)."
+      },
+      {
+        id: "U1-Q16", unit: 1, qNo: 16,
+        question: "Which of the following is the correct declaration of an array of structures in C?",
+        options: {
+          A: "struct Student s[10];",
+          B: "struct Student s;",
+          C: "struct Student *s;",
+          D: "array struct Student s[10];"
+        },
+        answer: "A",
+        explanation: "`struct Student s[10];` declares an array of 10 `struct Student` elements."
+      },
+      {
+        id: "U1-Q17", unit: 1, qNo: 17,
+        question: "Consider the following declaration:\n```struct Student {\n  int rollno;\n  char name[20];\n};\nstruct Student s[5];```\nWhich statement is used to access the rollno of the third student?",
+        options: { A: "s.rollno[2]", B: "s[3].rollno", C: "s[2].rollno", D: "s.rollno(2)" },
+        answer: "C",
+        explanation: "Array indexing starts at 0, so the third student is at index 2 (`s[2]`), and their roll number is `s[2].rollno`."
+      },
+      {
+        id: "U1-Q18", unit: 1, qNo: 18,
+        question: "Consider the following declaration:\n```struct Student {\n  int rollno;\n  float marks;\n};\nstruct Student s;\nstruct Student *ptr = &s;```\nWhich operator is used to access a structure member through ptr?",
+        options: { A: ".", B: "&", C: "->", D: "*" },
+        answer: "C",
+        explanation: "The arrow operator (`->`) accesses members of a structure through a pointer (`ptr->rollno`). (Note: Option A in the PDF had a missing symbol for `.`)."
+      },
+      {
+        id: "U1-Q19", unit: 1, qNo: 19,
+        question: "Which of the following is equivalent to ptr->rollno?",
+        options: { A: "ptr.rollno", B: "(*ptr).rollno", C: "*ptr.rollno", D: "&(ptr.rollno)" },
+        answer: "B",
+        explanation: "`ptr->rollno` is shorthand for dereferencing `ptr` first and then accessing `.rollno`: `(*ptr).rollno`."
+      },
+      {
+        id: "U1-Q20", unit: 1, qNo: 20,
+        question: "What is the major difference between a structure and a union in C?",
+        options: {
+          A: "Structure members share the same memory location",
+          B: "Union members have separate memory locations.",
+          C: "Structure allocates memory for all members, whereas union shares memory among members",
+          D: "There is no difference"
+        },
+        answer: "C",
+        explanation: "A structure allocates separate memory for every member, while a union overlays all members in the same memory block sized to its largest member."
+      },
+      {
+        id: "U1-Q21", unit: 1, qNo: 21,
+        question: "Which header file contains the functions used for dynamic memory management in C?",
+        options: { A: "<stdio.h>", B: "<memory.h>", C: "<malloc.h>", D: "<stdlib.h>" },
+        answer: "D",
+        explanation: "Standard C dynamic memory functions (`malloc`, `calloc`, `realloc`, `free`) are declared in `<stdlib.h>`."
+      },
+      {
+        id: "U1-Q22", unit: 1, qNo: 22,
+        question: "Which function initializes the allocated memory to zero?",
+        options: { A: "malloc()", B: "realloc()", C: "calloc()", D: "free()" },
+        answer: "C",
+        explanation: "`calloc(n, size)` allocates memory for an array of `n` elements and initializes all bytes to zero, unlike `malloc()`."
+      },
+      {
+        id: "U1-Q23", unit: 1, qNo: 23,
+        question: "Where is dynamically allocated memory generally obtained from?",
+        options: { A: "Stack", B: "Heap", C: "Register", D: "ROM" },
+        answer: "B",
+        explanation: "Dynamic memory allocated at runtime via `malloc`/`calloc` comes from the heap segment."
+      },
+      {
+        id: "U1-Q24", unit: 1, qNo: 24,
+        question: "What does malloc() return when memory allocation fails?",
+        options: { A: "0 only", B: "-1", C: "NULL", D: "EOF" },
+        answer: "C",
+        explanation: "If the heap cannot satisfy the requested size, `malloc()` returns a `NULL` pointer."
+      },
+      {
+        id: "U1-Q25", unit: 1, qNo: 25,
+        question: "What does free() do?",
+        options: {
+          A: "Allocates memory",
+          B: "Initializes memory",
+          C: "Resizes memory",
+          D: "Releases dynamically allocated memory"
+        },
+        answer: "D",
+        explanation: "`free(ptr)` deallocates the heap memory block previously allocated by `malloc`, `calloc`, or `realloc`."
+      },
+      {
+        id: "U1-Q26", unit: 1, qNo: 26,
+        question: "What happens if dynamically allocated memory is not released using free()?",
+        options: {
+          A: "Syntax error",
+          B: "Memory leak may occur",
+          C: "Program always terminates",
+          D: "Memory automatically becomes zero"
+        },
+        answer: "B",
+        explanation: "Failing to call `free()` on unused heap allocations causes a memory leak, consuming memory until the program exits."
+      },
+      {
+        id: "U1-Q27", unit: 1, qNo: 27,
+        question: "Which statement is commonly used to allocate memory for a 2D array using a pointer-to-pointer?",
+        options: {
+          A: "a = malloc(rows * sizeof(int*));",
+          B: "a = malloc(rows * cols);",
+          C: "a = malloc(cols * sizeof(int));",
+          D: "a = malloc(sizeof(rows));"
+        },
+        answer: "A",
+        explanation: "First, an array of `rows` row-pointers (`int*`) is allocated using `malloc(rows * sizeof(int*))`, and then each row is allocated separately."
+      },
+      {
+        id: "U1-Q28", unit: 1, qNo: 28,
+        question: "Which representation is generally more suitable for a polynomial when most coefficients are non-zero?",
+        options: {
+          A: "Sparse representation",
+          B: "Dense representation",
+          C: "Linked representation only",
+          D: "Tree representation"
+        },
+        answer: "B",
+        explanation: "When most coefficients are non-zero, storing coefficients directly in an array indexed by exponent (dense representation) avoids storing explicit exponents."
+      },
+      {
+        id: "U1-Q29", unit: 1, qNo: 29,
+        question: "What is the main advantage of sparse polynomial representation?",
+        options: {
+          A: "It stores all zero coefficients",
+          B: "It requires more memory",
+          C: "It saves memory by storing only non-zero terms",
+          D: "It can store only constant terms"
+        },
+        answer: "C",
+        explanation: "Sparse representation stores only `(coefficient, exponent)` pairs for non-zero terms, saving significant memory for high-degree polynomials with few terms."
+      },
+      {
+        id: "U1-Q30", unit: 1, qNo: 30,
+        question: "Which polynomial is best suited for sparse representation?",
+        options: {
+          A: "5x^4 + 3x^3 + 2x^2 + 7x + 1",
+          B: "x^5 + 2x^4 + 3x^3 + 4x^2 + 5x + 6",
+          C: "7x^100 + 5x^2 + 3",
+          D: "x^3 + x^2 + x + 1"
+        },
+        answer: "C",
+        explanation: "`7x^100 + 5x^2 + 3` has degree 100 (101 possible terms) but only 3 non-zero terms, making sparse representation ideal."
+      },
+
+      // ==================== UNIT 2 (30 Questions) ====================
+      {
+        id: "U2-Q1", unit: 2, qNo: 1,
+        question: "What is a stack in data structures?",
+        options: {
+          A: "A LIFO (Last In First Out) structure",
+          B: "A FIFO (First In First Out) structure",
+          C: "A random access structure",
+          D: "A hierarchical tree structure"
+        },
+        answer: "A",
+        explanation: "A stack follows Last-In, First-Out (LIFO): the most recently pushed item is the first one popped."
+      },
+      {
+        id: "U2-Q2", unit: 2, qNo: 2,
+        question: "The operation used to insert an element into a stack is called:",
+        options: { A: "Push", B: "Pop", C: "Peek", D: "Insert" },
+        answer: "A",
+        explanation: "Adding an element to the top of a stack is called `Push`."
+      },
+      {
+        id: "U2-Q3", unit: 2, qNo: 3,
+        question: "Which of the following is NOT a typical application of a stack?",
+        options: {
+          A: "Evaluation of arithmetic expressions",
+          B: "Managing function calls (recursion)",
+          C: "Undo operation in editors",
+          D: "Breadth First Search (BFS) traversal"
+        },
+        answer: "D",
+        explanation: "BFS uses a Queue (FIFO), whereas DFS, recursion, undo stacks, and expression evaluation use a Stack."
+      },
+      {
+        id: "U2-Q4", unit: 2, qNo: 4,
+        question: "In an array-based (0-indexed) implementation, what is the value of 'top' for an empty stack?",
+        options: { A: "0", B: "1", C: "-1", D: "NULL" },
+        answer: "C",
+        explanation: "With 0-based indexing, `top = -1` indicates an empty stack so the first `push` increments `top` to `0`."
+      },
+      {
+        id: "U2-Q5", unit: 2, qNo: 5,
+        question: "In an array-based stack of maximum size MAX (0-indexed), which condition indicates stack overflow?",
+        options: { A: "top == -1", B: "top == 0", C: "top == MAX-1", D: "top == MAX" },
+        answer: "C",
+        explanation: "Valid indices are `0` through `MAX - 1`. When `top == MAX - 1`, the array is full and pushing causes overflow."
+      },
+      {
+        id: "U2-Q6", unit: 2, qNo: 6,
+        question: "If the stack contains 10, 20, 30 with 30 at the top, which element will be removed first?",
+        options: { A: "10", B: "20", C: "30", D: "None" },
+        answer: "C",
+        explanation: "By LIFO order, the element at the top (`30`) is removed first."
+      },
+      {
+        id: "U2-Q7", unit: 2, qNo: 7,
+        question: "If top == -1, the stack is:  [PDF prints: 'If top-1, the stack is:']",
+        options: { A: "Full", B: "Partially full", C: "Empty", D: "Overflowed" },
+        answer: "C",
+        explanation: "`top == -1` (printed with a missing `=` as `top-1` in the PDF) means there are no elements in the stack, so it is empty."
+      },
+      {
+        id: "U2-Q8", unit: 2, qNo: 8,
+        question: "Which of the following is a suitable structure declaration for an integer stack?",
+        options: {
+          A: "struct stack { int top; int data[10]; };",
+          B: "struct stack { float top; char data; };",
+          C: "struct stack { int front; int rear; };",
+          D: "struct stack { char top; };"
+        },
+        answer: "A",
+        explanation: "An integer array stack requires an integer `top` index and an integer array `data[]`."
+      },
+      {
+        id: "U2-Q9", unit: 2, qNo: 9,
+        question: "Which of the following operations is not typically associated with a stack?",
+        options: { A: "PUSH", B: "POP", C: "DISPLAY", D: "DEQUEUE" },
+        answer: "D",
+        explanation: "`DEQUEUE` is a queue operation, not a stack operation."
+      },
+      {
+        id: "U2-Q10", unit: 2, qNo: 10,
+        question: "What is the correct order of elements in a stack after performing the operations push(1), push(2), push(3), and pop()?",
+        options: { A: "1, 2, 3", B: "1, 2", C: "3, 2", D: "2, 3" },
+        answer: "B",
+        explanation: "Pushing 1, 2, 3 puts 3 on top; `pop()` removes 3, leaving `1, 2` (with 2 at the top)."
+      },
+      {
+        id: "U2-Q11", unit: 2, qNo: 11,
+        question: "Which of the following scenarios is an example of a stack's Last-In-First-Out (LIFO) behavior?",
+        options: {
+          A: "A queue where elements are served in the order they arrive.",
+          B: "Arrangement of plates where the last plate placed on top is the first one removed.",
+          C: "A line at a ticket counter where people are served in the order they arrive.",
+          D: "A priority queue where elements are served based on priority."
+        },
+        answer: "B",
+        explanation: "A stack of plates operates strictly LIFO: you take the top (most recently added) plate first."
+      },
+      {
+        id: "U2-Q12", unit: 2, qNo: 12,
+        question: "When does top value of the stack changes?",
+        options: {
+          A: "Before deletion",
+          B: "While checking underflow",
+          C: "At the time of deletion",
+          D: "After deletion"
+        },
+        answer: "C",
+        explanation: "In standard stack `pop()` (`return stack[top--];`), `top` is updated at the time of deletion."
+      },
+      {
+        id: "U2-Q13", unit: 2, qNo: 13,
+        question: "Which of the following is drawback of stacks",
+        options: {
+          A: "Allows elements to be inserted through one end top",
+          B: "Allows elements to be deleted through one end top",
+          C: "Display works in the order from the top end",
+          D: "Stack does not allow random access to element"
+        },
+        answer: "D",
+        explanation: "Unlike arrays, stacks restrict access strictly to the `top` element and do not allow random access to middle elements."
+      },
+      {
+        id: "U2-Q14", unit: 2, qNo: 14,
+        question: "Which expression represents (A+B)*(C+D) in postfix notation?",
+        options: { A: "AB+CD+*", B: "ABCD+*+", C: "+AB+CD*", D: "AB+*CD+" },
+        answer: "A",
+        explanation: "`(A+B)` converts to `AB+`, `(C+D)` converts to `CD+`, and multiplying them yields `AB+CD+*`."
+      },
+      {
+        id: "U2-Q15", unit: 2, qNo: 15,
+        question: "The associativity of +, -, *, and / is generally:",
+        options: { A: "Right to left", B: "Top to bottom", C: "Left to right", D: "Random" },
+        answer: "C",
+        explanation: "Binary arithmetic operators `+`, `-`, `*`, and `/` are left-associative (evaluated left to right)."
+      },
+      {
+        id: "U2-Q16", unit: 2, qNo: 16,
+        question: "What should happen when a closing parenthesis ) is encountered during infix-to-postfix conversion?  [Flagged PDF Note: PDF table duplicated 'Push' & 'Ignore' across A–D]",
+        options: {
+          A: "Push it onto the stack",
+          B: "Pop operators until '(' is encountered, then discard '('",
+          C: "Ignore it",
+          D: "Clear the entire stack"
+        },
+        answer: "B",
+        explanation: "PDF Flag: The PDF table had a layout glitch repeating 'Push it onto the stack' and 'Ignore it'. Standard algorithm rule: pop and output operators from the stack until the matching '(' is popped and discarded."
+      },
+      {
+        id: "U2-Q17", unit: 2, qNo: 17,
+        question: "According to the associativity rule, A^B^C is interpreted as:",
+        options: { A: "(A^B)^C", B: "(A^C)^B", C: "A^(B^C)", D: "A^B+C" },
+        answer: "C",
+        explanation: "Exponentiation (`^`) is right-associative, so `A^B^C` groups from right to left as `A^(B^C)`."
+      },
+      {
+        id: "U2-Q18", unit: 2, qNo: 18,
+        question: "While evaluating a postfix expression, when an operator is encountered, the algorithm generally:",
+        options: {
+          A: "Pushes the operator onto the stack",
+          B: "Pops required operands, applies operator, and pushes the result",
+          C: "Deletes the entire stack",
+          D: "Ignores the operator"
+        },
+        answer: "B",
+        explanation: "Postfix evaluation pops the top two operands (`op2`, then `op1`), computes `op1 <op> op2`, and pushes the result back."
+      },
+      {
+        id: "U2-Q19", unit: 2, qNo: 19,
+        question: "After completely evaluating a valid postfix expression, the stack should contain:",
+        options: { A: "Empty", B: "Exactly one element", C: "Two elements", D: "All operands" },
+        answer: "B",
+        explanation: "After all tokens are processed, the final evaluated answer remains as the single element on top of the stack."
+      },
+      {
+        id: "U2-Q20", unit: 2, qNo: 20,
+        question: "Evaluate the postfix expression 5 6 2 + * 12 4 / -",
+        options: { A: "37", B: "36", C: "35", D: "38" },
+        answer: "A",
+        explanation: "`6 + 2 = 8` → `5 * 8 = 40` → `12 / 4 = 3` → `40 - 3 = 37`."
+      },
+      {
+        id: "U2-Q21", unit: 2, qNo: 21,
+        question: "Which of the following is essential in a recursive function?",
+        options: { A: "Loop condition", B: "Array", C: "Base condition", D: "Pointer" },
+        answer: "C",
+        explanation: "A base condition (stopping case) is essential to terminate recursion and prevent infinite calls."
+      },
+      {
+        id: "U2-Q22", unit: 2, qNo: 22,
+        question: "Which data structure is used to manage recursive function calls?",
+        options: { A: "Queue", B: "Stack", C: "Array", D: "Linked List" },
+        answer: "B",
+        explanation: "The system call stack stores activation records (return addresses and local variables) for nested recursive calls."
+      },
+      {
+        id: "U2-Q23", unit: 2, qNo: 23,
+        question: "Which of the following is the correct recursive statement for Fibonacci numbers?",
+        options: {
+          A: "fib(n) = fib(n-1)",
+          B: "fib(n) = fib(n-1) + fib(n-2)",
+          C: "fib(n) = n * fib(n-1)",
+          D: "fib(n) = fib(n+1) + fib(n-2)"
+        },
+        answer: "B",
+        explanation: "Each Fibonacci number (for n > 1) is the sum of the two preceding ones: `fib(n) = fib(n-1) + fib(n-2)`."
+      },
+      {
+        id: "U2-Q24", unit: 2, qNo: 24,
+        question: "What is the minimum number of moves required to solve Tower of Hanoi with 3 disks?",
+        options: { A: "5", B: "6", C: "7", D: "8" },
+        answer: "C",
+        explanation: "Using `2^n - 1` for `n = 3`: `2^3 - 1 = 8 - 1 = 7` moves."
+      },
+      {
+        id: "U2-Q25", unit: 2, qNo: 25,
+        question: "What is the value of sum(4) for a function defined as sum(n) = n + sum(n-1), with sum(1) = 1?",
+        options: { A: "6", B: "10", C: "12", D: "16" },
+        answer: "B",
+        explanation: "`sum(4) = 4 + sum(3) = 4 + 3 + 2 + 1 = 10`."
+      },
+      {
+        id: "U2-Q26", unit: 2, qNo: 26,
+        question: "What is the formula for the minimum number of moves required for n disks in Tower of Hanoi?",
+        options: { A: "n^2", B: "2n", C: "2^n - 1  [PDF prints: 2-1]", D: "n!" },
+        answer: "C",
+        explanation: "The minimum number of moves for `n` disks in Tower of Hanoi is `2^n - 1` (printed as `2-1` due to superscript loss in the PDF)."
+      },
+      {
+        id: "U2-Q27", unit: 2, qNo: 27,
+        question: "What happens if a recursive function has no proper base condition?",
+        options: {
+          A: "It executes only once",
+          B: "It automatically terminates",
+          C: "It may cause stack overflow",
+          D: "It produces an array"
+        },
+        answer: "C",
+        explanation: "Without a reachable base case, recursive calls continue indefinitely until the call stack runs out of memory (stack overflow)."
+      },
+      {
+        id: "U2-Q28", unit: 2, qNo: 28,
+        question: "Which data structure is commonly used to check whether parentheses in an expression are balanced?",
+        options: { A: "Queue", B: "Array", C: "Stack", D: "Linked List" },
+        answer: "C",
+        explanation: "Opening brackets are pushed onto a stack and popped when matching closing brackets appear."
+      },
+      {
+        id: "U2-Q29", unit: 2, qNo: 29,
+        question: "What is the purpose of the peek() operation in a stack?",
+        options: {
+          A: "To insert an element",
+          B: "To delete the top element",
+          C: "To view the top element without removing it",
+          D: "To delete all elements"
+        },
+        answer: "C",
+        explanation: "`peek()` (or `top()`) returns the element at `stack[top]` without modifying `top`."
+      },
+      {
+        id: "U2-Q30", unit: 2, qNo: 30,
+        question: "In Tower of Hanoi, what should be done before moving the largest disk?",
+        options: {
+          A: "Move the largest disk directly",
+          B: "Move the n-1 disks to the auxiliary rod",
+          C: "Move all disks to the destination",
+          D: "Remove the smallest disk"
+        },
+        answer: "B",
+        explanation: "To move the bottom (largest) disk to the destination rod, the top `n-1` disks must first be moved to the auxiliary rod."
+      },
+
+      // ==================== UNIT 3 (30 Questions) ====================
+      {
+        id: "U3-Q1", unit: 3, qNo: 1,
+        question: "Principle followed by queue is",
+        options: { A: "LIFO", B: "FIFO", C: "FILO", D: "LOFI" },
+        answer: "B",
+        explanation: "A queue follows First-In, First-Out (FIFO): elements are removed in the same order they were inserted. (Note: PDF listed C twice for FILO/LOFI)."
+      },
+      {
+        id: "U3-Q2", unit: 3, qNo: 2,
+        question: "A data structure in which elements can be inserted or deleted at/from both ends but not in the middle is?",
+        options: { A: "Queue", B: "Circular queue", C: "Dequeue", D: "Priority queue" },
+        answer: "C",
+        explanation: "A Deque (Double-Ended Queue, spelled Dequeue in the PDF) permits insertion and deletion at both front and rear ends."
+      },
+      {
+        id: "U3-Q3", unit: 3, qNo: 3,
+        question: "What is the need for a circular queue?",
+        options: {
+          A: "effective usage of memory",
+          B: "easier computations",
+          C: "to delete elements based on priority",
+          D: "implement LIFO principle in queues"
+        },
+        answer: "A",
+        explanation: "A circular queue wraps `rear` around to index 0, reusing empty slots left behind by `dequeue` operations."
+      },
+      {
+        id: "U3-Q4", unit: 3, qNo: 4,
+        question: "P, Q, R, S and T are standing in a queue. R is standing between P and T. P is just behind Q and Q is second in the queue. Who is second last in the queue?",
+        options: { A: "R", B: "P", C: "T", D: "S" },
+        answer: "A",
+        explanation: "Q is 2nd; P is just behind Q (3rd); R is between P and T, so R is 4th (second last) and T is 5th (with S 1st)."
+      },
+      {
+        id: "U3-Q5", unit: 3, qNo: 5,
+        question: "A queue can accommodate a maximum of six elements. What will happen after ADD operation takes place with the following data: front = 2 rear = 4",
+        options: {
+          A: "front = 2 rear = 5",
+          B: "front = 3 rear = 5",
+          C: "front = 3 rear = 4",
+          D: "front = 2 rear = 4"
+        },
+        answer: "A",
+        explanation: "Inserting (ADD/enqueue) increments `rear` from 4 to 5 while `front` stays unchanged at 2."
+      },
+      {
+        id: "U3-Q6", unit: 3, qNo: 6,
+        question: "In a queue, deletion of an element takes place from:",
+        options: { A: "Rear", B: "Middle", C: "Front", D: "Any position" },
+        answer: "C",
+        explanation: "Elements enter at the `Rear` and exit from the `Front`."
+      },
+      {
+        id: "U3-Q7", unit: 3, qNo: 7,
+        question: "In C, a queue implemented using a structure generally contains:",
+        options: {
+          A: "Array and front/rear variables",
+          B: "Only an array",
+          C: "Only pointers",
+          D: "Only front variable"
+        },
+        answer: "A",
+        explanation: "An array-based queue struct encapsulates the data array along with integer indices `front` and `rear`."
+      },
+      {
+        id: "U3-Q8", unit: 3, qNo: 8,
+        question: "Underflow in a queue occurs when:",
+        options: {
+          A: "An insertion is attempted in a full queue",
+          B: "A deletion is attempted in an empty queue",
+          C: "Front equals rear",
+          D: "Rear is greater than front"
+        },
+        answer: "B",
+        explanation: "Attempting to `dequeue` when no elements are present (`front == -1` or `front > rear`) causes queue underflow."
+      },
+      {
+        id: "U3-Q9", unit: 3, qNo: 9,
+        question: "A queue currently contains one element. Which statement is true?",
+        options: { A: "front = rear", B: "front > rear", C: "rear = -1", D: "front = -1" },
+        answer: "A",
+        explanation: "When a single element exists in an array queue, both `front` and `rear` point to that same index (`front == rear`)."
+      },
+      {
+        id: "U3-Q10", unit: 3, qNo: 10,
+        question: "If front = 3 and rear = 7, the number of elements in the queue is:",
+        options: { A: "4", B: "5", C: "6", D: "7" },
+        answer: "B",
+        explanation: "The count of elements is `rear - front + 1 = 7 - 3 + 1 = 5`."
+      },
+      {
+        id: "U3-Q11", unit: 3, qNo: 11,
+        question: "Which operation is used to insert an element into a queue?",
+        options: { A: "Delete", B: "Push", C: "Enqueue", D: "Pop" },
+        answer: "C",
+        explanation: "Insertion into a queue is termed `Enqueue`."
+      },
+      {
+        id: "U3-Q12", unit: 3, qNo: 12,
+        question: "Consider the functions below (MAX = 5):\n```void enqueue(int x) {\n  if (rear == MAX-1) { printf(\"Overflow\"); return; }\n  if (front == -1) front = 0;\n  q[++rear] = x;\n}\nint dequeue() {\n  if (front == -1 || front > rear) { printf(\"Underflow\"); return -1; }\n  return q[front++];\n}```\nStarting with front = rear = -1, the calls enqueue(10); enqueue(20); enqueue(30); dequeue(); are executed in order. What is the value of front afterwards?",
+        options: { A: "-1", B: "0", C: "1", D: "2" },
+        answer: "C",
+        explanation: "`enqueue(10)` sets `front = 0, rear = 0`. Next two enqueues advance `rear` to 2. `dequeue()` returns `q[0]` and post-increments `front` to `1`."
+      },
+      {
+        id: "U3-Q13", unit: 3, qNo: 13,
+        question: "MAX = 5. Using the enqueue()/dequeue() functions from Q12 (PDF says Q3), the following calls run in order:\n```enqueue(10); enqueue(20); enqueue(30); enqueue(40); enqueue(50);\ndequeue(); dequeue(); enqueue(60);```\nWhat happens on the final enqueue(60)?",
+        options: {
+          A: "60 is stored at index 0, reusing the freed slot",
+          B: "\"Overflow\" is printed, even though indices 0 and 1 are actually free",
+          C: "\"Underflow\" is printed",
+          D: "front is automatically reset to -1"
+        },
+        answer: "B",
+        explanation: "After 5 enqueues, `rear == 4 (MAX - 1)`. Two `dequeue()` calls advance `front` to 2, but `rear` remains 4, so the linear queue falsely reports \"Overflow\"."
+      },
+      {
+        id: "U3-Q14", unit: 3, qNo: 14,
+        question: "In a circular queue of size MAX, after inserting at index MAX-1, the next rear position is computed as:",
+        options: {
+          A: "rear = rear + 1",
+          B: "rear = 0",
+          C: "rear = (rear + 1) % MAX",
+          D: "rear = MAX"
+        },
+        answer: "C",
+        explanation: "Modulo arithmetic `(rear + 1) % MAX` wraps `MAX - 1` back to `0`."
+      },
+      {
+        id: "U3-Q15", unit: 3, qNo: 15,
+        question: "Using the \"keep one slot free\" method, a circular queue is considered FULL when:",
+        options: {
+          A: "front == rear",
+          B: "(rear + 1) % MAX == front",
+          C: "rear == MAX - 1",
+          D: "front == 0"
+        },
+        answer: "B",
+        explanation: "Keeping one slot empty distinguishes full from empty (`front == rear`), so full is `(rear + 1) % MAX == front`."
+      },
+      {
+        id: "U3-Q16", unit: 3, qNo: 16,
+        question: "In a priority queue, which element is removed first?",
+        options: {
+          A: "The element that was inserted first",
+          B: "The element that was inserted last",
+          C: "The element with the highest priority, regardless of arrival order",
+          D: "A randomly chosen element"
+        },
+        answer: "C",
+        explanation: "A priority queue always dequeues the element with the highest assigned priority first."
+      },
+      {
+        id: "U3-Q17", unit: 3, qNo: 17,
+        question: "In an ASCENDING priority queue, elements are removed in which order?",
+        options: {
+          A: "Largest value leaves first",
+          B: "Smallest value leaves first",
+          C: "Same order as insertion",
+          D: "Reverse of insertion order, always"
+        },
+        answer: "B",
+        explanation: "In an ascending priority queue (Horowitz & Sahni definition), items can be inserted arbitrarily and the smallest element is removed first."
+      },
+      {
+        id: "U3-Q18", unit: 3, qNo: 18,
+        question: "What is a linked list?",
+        options: {
+          A: "A collection of elements stored in contiguous memory",
+          B: "A collection of nodes connected using pointers",
+          C: "A collection of arrays",
+          D: "A collection of functions"
+        },
+        answer: "B",
+        explanation: "A linked list is a dynamic linear collection of nodes where each node points to the next node."
+      },
+      {
+        id: "U3-Q19", unit: 3, qNo: 19,
+        question: "A node in a singly linked list generally contains",
+        options: {
+          A: "Only data",
+          B: "Only a pointer",
+          C: "Data and a pointer to the next node",
+          D: "Two data fields only"
+        },
+        answer: "C",
+        explanation: "Each node in a singly linked list stores a data field and a single `next` pointer."
+      },
+      {
+        id: "U3-Q20", unit: 3, qNo: 20,
+        question: "In a singly linked list, the last node contains",
+        options: {
+          A: "Address of the first node",
+          B: "Address of the previous node",
+          C: "NULL in its next field",
+          D: "Zero in its data field"
+        },
+        answer: "C",
+        explanation: "The tail node of a linear singly linked list marks the end of the list by setting `next = NULL`."
+      },
+      {
+        id: "U3-Q21", unit: 3, qNo: 21,
+        question: "Which pointer is used to access the first node of a linked list?",
+        options: { A: "NULL", B: "HEAD", C: "TAIL", D: "TEMP" },
+        answer: "B",
+        explanation: "`HEAD` (or `first`) stores the address of the first node in the linked list."
+      },
+      {
+        id: "U3-Q22", unit: 3, qNo: 22,
+        question: "The main advantage of a linked list over an array is",
+        options: {
+          A: "Faster random access",
+          B: "Dynamic memory allocation",
+          C: "Less memory for every element",
+          D: "Elements are stored contiguously"
+        },
+        answer: "B",
+        explanation: "Linked lists grow and shrink dynamically at runtime without needing contiguous memory or pre-fixed sizes."
+      },
+      {
+        id: "U3-Q23", unit: 3, qNo: 23,
+        question: "Which declaration correctly represents a node of a singly linked list in C?",
+        options: {
+          A: "struct node { int data; struct node *next; };",
+          B: "struct node { int data; int next; };",
+          C: "struct node { int data; struct node next; };",
+          D: "struct node { int *data; int next; };"
+        },
+        answer: "A",
+        explanation: "A self-referential structure requires a pointer to the same struct type: `struct node *next;`."
+      },
+      {
+        id: "U3-Q24", unit: 3, qNo: 24,
+        question: "Consider the code below:\n```struct node *p;\np = (struct node *)malloc(sizeof(struct node));```\nWhat does p contain after successful execution?",
+        options: {
+          A: "Data value of the node",
+          B: "Address of dynamically allocated memory",
+          C: "Address of the first node",
+          D: "NULL"
+        },
+        answer: "B",
+        explanation: "`malloc` allocates `sizeof(struct node)` bytes on the heap and returns the starting memory address, stored in `p`."
+      },
+      {
+        id: "U3-Q25", unit: 3, qNo: 25,
+        question: "Which statement correctly assigns NULL to the next field of a node pointed to by p?",
+        options: {
+          A: "p.next = NULL;",
+          B: "p->next = NULL;",
+          C: "p->next == NULL;",
+          D: "*p.next = NULL;"
+        },
+        answer: "B",
+        explanation: "Since `p` is a pointer to `struct node`, the arrow operator (`p->next = NULL;`) is used for assignment."
+      },
+      {
+        id: "U3-Q26", unit: 3, qNo: 26,
+        question: "Which of the following is NOT true about linked lists?",
+        options: {
+          A: "They use dynamic memory allocation",
+          B: "They allow efficient insertion/deletion",
+          C: "They require contiguous memory",
+          D: "They can represent stacks and queues"
+        },
+        answer: "C",
+        explanation: "Nodes in a linked list are scattered across heap memory and linked via pointers—they do NOT require contiguous memory."
+      },
+      {
+        id: "U3-Q27", unit: 3, qNo: 27,
+        question: "Deleting the last node in a singly linked list requires:",
+        options: {
+          A: "Traversing the entire list",
+          B: "Direct pointer access",
+          C: "Constant time operation",
+          D: "No traversal"
+        },
+        answer: "A",
+        explanation: "Without a previous pointer, finding the second-to-last node (to set its `next` to `NULL`) requires traversing from `head`."
+      },
+      {
+        id: "U3-Q28", unit: 3, qNo: 28,
+        question: "The purpose of a header node in a linked list is:",
+        options: {
+          A: "To store the last element",
+          B: "To simplify insertion/deletion operations",
+          C: "To store the maximum element",
+          D: "To act as a temporary pointer"
+        },
+        answer: "B",
+        explanation: "A dummy header node eliminates special-case checks for an empty list or modifications at the very first node."
+      },
+      {
+        id: "U3-Q29", unit: 3, qNo: 29,
+        question: "Consider the statements:\n```newnode->next = head;\nhead = newnode;```\nWhat operation is performed?",
+        options: {
+          A: "Deletion of the first node",
+          B: "Insertion of a node at the beginning",
+          C: "Insertion of a node at the end",
+          D: "Traversal of the list"
+        },
+        answer: "B",
+        explanation: "Pointing `newnode->next` to the old `head` and updating `head = newnode` inserts `newnode` at the front of the list."
+      },
+      {
+        id: "U3-Q30", unit: 3, qNo: 30,
+        question: "If head == NULL in a singly linked list, what does it indicate?",
+        options: {
+          A: "The list contains one node",
+          B: "The list is full",
+          C: "The list is empty",
+          D: "The last node is deleted"
+        },
+        answer: "C",
+        explanation: "When `head` is `NULL`, there are no nodes in the list (empty list)."
+      },
+
+      // ==================== UNIT 4 (30 Questions) ====================
+      {
+        id: "U4-Q1", unit: 4, qNo: 1,
+        question: "In a circular linked list, the link field of the last node points to:",
+        options: {
+          A: "NULL",
+          B: "The first node",
+          C: "The previous node",
+          D: "A newly allocated node"
+        },
+        answer: "B",
+        explanation: "In a circular linked list, the last node wraps around and points back to the first (`head`) node instead of `NULL`."
+      },
+      {
+        id: "U4-Q2", unit: 4, qNo: 2,
+        question: "A node in a doubly linked list normally contains:",
+        options: {
+          A: "Data and one link",
+          B: "Data, previous link and next link",
+          C: "Only two data fields",
+          D: "Data and an index"
+        },
+        answer: "B",
+        explanation: "A doubly linked list node stores the data plus two pointers: `prev` and `next`."
+      },
+      {
+        id: "U4-Q3", unit: 4, qNo: 3,
+        question: "In a circular doubly linked list, the next pointer of the last node points to:",
+        options: {
+          A: "NULL",
+          B: "The first node",
+          C: "The previous node only",
+          D: "The root"
+        },
+        answer: "B",
+        explanation: "In a circular doubly linked list, `last->next` points to `first` (and `first->prev` points to `last`)."
+      },
+      {
+        id: "U4-Q4", unit: 4, qNo: 4,
+        question: "Which operation is directly supported by the previous pointer of a doubly linked list?",
+        options: {
+          A: "Forward traversal only",
+          B: "Backward traversal",
+          C: "Array indexing",
+          D: "Binary searching"
+        },
+        answer: "B",
+        explanation: "The `prev` pointer allows traversing the list in reverse (from tail back to head)."
+      },
+      {
+        id: "U4-Q5", unit: 4, qNo: 5,
+        question: "A tree is called a binary tree when each node has at most:",
+        options: { A: "One child", B: "Two children", C: "Three children", D: "Four children" },
+        answer: "B",
+        explanation: "Every node in a binary tree has degree at most 2 (a left child and/or a right child)."
+      },
+      {
+        id: "U4-Q6", unit: 4, qNo: 6,
+        question: "A node with no children in a tree is called a:",
+        options: { A: "Root", B: "Internal node", C: "Leaf node", D: "Parent node" },
+        answer: "C",
+        explanation: "A node with degree 0 (no children) is a terminal or leaf node."
+      },
+      {
+        id: "U4-Q7", unit: 4, qNo: 7,
+        question: "In a binary tree, the node at the topmost level is called the:",
+        options: { A: "Leaf", B: "Root", C: "Sibling", D: "Thread" },
+        answer: "B",
+        explanation: "The unique topmost node with no parent is the root of the tree."
+      },
+      {
+        id: "U4-Q8", unit: 4, qNo: 8,
+        question: "Which traversal follows Root-Left-Right?",
+        options: { A: "Inorder", B: "Postorder", C: "Preorder", D: "Level order" },
+        answer: "C",
+        explanation: "Preorder traversal visits the Root first, then the Left subtree, then the Right subtree (NLR)."
+      },
+      {
+        id: "U4-Q9", unit: 4, qNo: 9,
+        question: "Which traversal follows Left-Root-Right?",
+        options: { A: "Preorder", B: "Inorder", C: "Postorder", D: "Reverse order" },
+        answer: "B",
+        explanation: "Inorder traversal visits the Left subtree, then the Root, then the Right subtree (LNR)."
+      },
+      {
+        id: "U4-Q10", unit: 4, qNo: 10,
+        question: "Which traversal follows Left-Right-Root?",
+        options: { A: "Preorder", B: "Inorder", C: "Postorder", D: "Level order" },
+        answer: "C",
+        explanation: "Postorder traversal visits the Left subtree, then the Right subtree, and finally the Root (LRN)."
+      },
+      {
+        id: "U4-Q11", unit: 4, qNo: 11,
+        question: "In a circular singly linked list, which condition is suitable for detecting completion of a traversal when starting at head?",
+        options: {
+          A: "current == NULL",
+          B: "current->next == NULL",
+          C: "current == head after the first visit",
+          D: "current->data == head->data"
+        },
+        answer: "C",
+        explanation: "Since there is no `NULL` pointer, traversal stops once `current` loops back to `head` after visiting the first node."
+      },
+      {
+        id: "U4-Q12", unit: 4, qNo: 12,
+        question: "When inserting a new node X between nodes A and B in a doubly linked list, which set of updates is necessary?",
+        options: {
+          A: "A->next=X and X->next=B only",
+          B: "X->prev=A and X->next=B only",
+          C: "A->next=X, X->prev=A, X->next=B and B->prev=X",
+          D: "A->prev=X and B->next=X only"
+        },
+        answer: "C",
+        explanation: "Both forward links (`A->next = X`, `X->next = B`) and backward links (`X->prev = A`, `B->prev = X`) must be updated."
+      },
+      {
+        id: "U4-Q13", unit: 4, qNo: 13,
+        question: "For an empty circular doubly linked list represented by a single pointer head, the usual initial value of head is:",
+        options: { A: "0 only after insertion", B: "NULL", C: "head->next", D: "The last node" },
+        answer: "B",
+        explanation: "Without a header node, an empty circular doubly linked list is initialized with `head = NULL`."
+      },
+      {
+        id: "U4-Q14", unit: 4, qNo: 14,
+        question: "Which statement best describes the advantage of a circular linked list over a linear singly linked list?",
+        options: {
+          A: "It always uses less memory",
+          B: "It permits traversal from the last node to the first without NULL termination",
+          C: "It supports random access",
+          D: "It eliminates the need for pointers"
+        },
+        answer: "B",
+        explanation: "Because the tail links back to the head, the entire list can be traversed starting from any node."
+      },
+      {
+        id: "U4-Q15", unit: 4, qNo: 15,
+        question: "If a binary tree is stored in an array using 1-based indexing (the array starts at index 1 instead of 0), the left and right children of node at index i are stored at:",
+        options: { A: "i+1 and i+2", B: "2i and 2i+1", C: "i/2 and 2i", D: "2i+1 and 2i+2" },
+        answer: "B",
+        explanation: "In 1-based array representation, a node at index `i` has left child at `2i` and right child at `2i + 1`."
+      },
+      {
+        id: "U4-Q16", unit: 4, qNo: 16,
+        question: "In the linked representation of a binary tree, each node generally contains:",
+        options: {
+          A: "Only data",
+          B: "Data and two child links",
+          C: "Three child links",
+          D: "Only one link"
+        },
+        answer: "B",
+        explanation: "Each binary tree node stores `data` along with `left` and `right` child pointers."
+      },
+      {
+        id: "U4-Q17", unit: 4, qNo: 17,
+        question: "A binary tree in which every node has either zero or exactly two children is called a:",
+        options: {
+          A: "Complete binary tree",
+          B: "Strict binary tree",
+          C: "Skew tree",
+          D: "Threaded tree"
+        },
+        answer: "B",
+        explanation: "A strict (or full/proper) binary tree requires every internal node to have degree 2 (0 or 2 children)."
+      },
+      {
+        id: "U4-Q18", unit: 4, qNo: 18,
+        question: "A complete binary tree is characterized by:",
+        options: {
+          A: "Every node having two children",
+          B: "All levels completely full",
+          C: "All levels except possibly the last are full, with the last filled from left to right",
+          D: "Only one child at each node"
+        },
+        answer: "C",
+        explanation: "In a complete binary tree, levels `0` to `h-1` are completely filled, and nodes on the last level are packed as far left as possible."
+      },
+      {
+        id: "U4-Q19", unit: 4, qNo: 19,
+        question: "A binary tree has root A, left child B and right child C. B has children D and E, while C has right child F. What is the preorder traversal?",
+        options: { A: "DBEACF", B: "ABDECF", C: "DEBFCA", D: "ABCDEF" },
+        answer: "B",
+        explanation: "Preorder (Root-Left-Right): Visit `A`, traverse left subtree (`B`, then `D`, `E`), traverse right subtree (`C`, then `F`) → `ABDECF`."
+      },
+      {
+        id: "U4-Q20", unit: 4, qNo: 20,
+        question: "For a binary tree with n nodes, the number of edges is:",
+        options: { A: "n", B: "n+1", C: "n-1", D: "2n" },
+        answer: "C",
+        explanation: "Every node except the root has exactly one incoming edge from its parent, giving `n - 1` edges."
+      },
+      {
+        id: "U4-Q21", unit: 4, qNo: 21,
+        question: "A circular doubly linked list contains nodes A, B and C in that order. If head points to A, which relationship must hold?",
+        options: {
+          A: "A->prev = NULL and C->next = NULL",
+          B: "A->prev = C and C->next = A",
+          C: "A->next = C and C->prev = A",
+          D: "B->next = NULL"
+        },
+        answer: "B",
+        explanation: "In circular `A <-> B <-> C`, the first node `A`'s `prev` points to tail `C`, and tail `C`'s `next` points to head `A`."
+      },
+      {
+        id: "U4-Q22", unit: 4, qNo: 22,
+        question: "While deleting node X from the middle of a doubly linked list, X->prev is P and X->next is N. Which operation correctly bypasses X?",
+        options: {
+          A: "P->next=N and N->prev=P",
+          B: "P->prev=N and N->next=P",
+          C: "P->next=X and N->prev=X",
+          D: "X->prev=N and X->next=P"
+        },
+        answer: "A",
+        explanation: "Linking `P->next = N` and `N->prev = P` removes `X` from both forward and backward chains."
+      },
+      {
+        id: "U4-Q23", unit: 4, qNo: 23,
+        question: "Consider a circular singly linked list with head A and nodes A->B->C->A. To insert X after C, the correct link change is:",
+        options: {
+          A: "X->next=C; C->next=A",
+          B: "X->next=A; C->next=X",
+          C: "C->next=A; A->next=X",
+          D: "A->next=X; X->next=C"
+        },
+        answer: "B",
+        explanation: "Point `X->next` to `A` (`head`) first, then update `C->next` to `X`, yielding `A->B->C->X->A`."
+      },
+      {
+        id: "U4-Q24", unit: 4, qNo: 24,
+        question: "A binary tree has 7 nodes. Which traversal sequence can uniquely represent the tree only when combined with another suitable traversal?",
+        options: {
+          A: "Preorder alone",
+          B: "Inorder alone",
+          C: "Postorder alone",
+          D: "Preorder and inorder together"
+        },
+        answer: "D",
+        explanation: "A single traversal cannot uniquely reconstruct a general binary tree; `Inorder` paired with either `Preorder` or `Postorder` uniquely determines it."
+      },
+      {
+        id: "U4-Q25", unit: 4, qNo: 25,
+        question: "For the binary tree with root A, left subtree rooted at B with children D and E, and right subtree rooted at C with children F and G, the postorder traversal is:",
+        options: { A: "ABDECFG", B: "DEBFGCA", C: "DBEAFCG", D: "DEBGFCA" },
+        answer: "B",
+        explanation: "Postorder (Left-Right-Root): Left subtree (`D`, `E`, `B`), Right subtree (`F`, `G`, `C`), Root (`A`) → `DEBFGCA`."
+      },
+      {
+        id: "U4-Q26", unit: 4, qNo: 26,
+        question: "In a binary tree rooted at level 0, the maximum number of nodes at level k is",
+        options: { A: "k", B: "2k", C: "2^k", D: "k^2" },
+        answer: "C",
+        explanation: "At level `0` there is `2^0 = 1` root; at level `k`, a binary tree can have at most `2^k` nodes."
+      },
+      {
+        id: "U4-Q27", unit: 4, qNo: 27,
+        question: "Which statement correctly explains why an array representation may be inefficient for a highly skewed binary tree?",
+        options: {
+          A: "Arrays cannot store binary trees",
+          B: "Many array positions may remain unused between stored nodes",
+          C: "Linked representation requires more pointers",
+          D: "Traversal is impossible in arrays"
+        },
+        answer: "B",
+        explanation: "A skewed tree of height `h` requires up to `2^h - 1` array slots even though only `h` nodes exist, wasting exponential space."
+      },
+      {
+        id: "U4-Q28", unit: 4, qNo: 28,
+        question: "In a single-threaded binary tree, threads are generally used in:",
+        options: {
+          A: "Both left and right NULL links of every node",
+          B: "Either the left or the right NULL links, depending on the threading scheme",
+          C: "Only the root node",
+          D: "Only nodes having two children"
+        },
+        answer: "B",
+        explanation: "A single-threaded binary tree replaces either only `NULL` right links (pointing to inorder successor) or only `NULL` left links (inorder predecessor)."
+      },
+      {
+        id: "U4-Q29", unit: 4, qNo: 29,
+        question: "In a double-threaded binary tree, NULL links may be replaced by threads to:",
+        options: {
+          A: "Only the root",
+          B: "Only the parent",
+          C: "The inorder predecessor and inorder successor",
+          D: "Only leaf nodes"
+        },
+        answer: "C",
+        explanation: "In a double-threaded binary tree, `NULL` left pointers point to the inorder predecessor and `NULL` right pointers point to the inorder successor."
+      },
+      {
+        id: "U4-Q30", unit: 4, qNo: 30,
+        question: "A typical doubly threaded binary-tree node needs indicator fields because its two link fields may represent:",
+        options: {
+          A: "Only data values",
+          B: "Either child links or inorder predecessor/successor threads",
+          C: "Only parent links",
+          D: "Array indices only"
+        },
+        answer: "B",
+        explanation: "Boolean/bit flags (`leftThread`, `rightThread`) distinguish whether each pointer refers to an actual child node or an inorder thread."
+      },
+
+      // ==================== UNIT 5 (30 Questions) ====================
+      {
+        id: "U5-Q1", unit: 5, qNo: 1,
+        question: "In a Binary Search Tree (BST), the values in the left subtree of a node are generally:",
+        options: {
+          A: "Greater than the node",
+          B: "Less than the node",
+          C: "Equal to the node",
+          D: "Unrelated to the node"
+        },
+        answer: "B",
+        explanation: "By the BST property, every key in a node's left subtree is strictly smaller than the node's key."
+      },
+      {
+        id: "U5-Q2", unit: 5, qNo: 2,
+        question: "In a BST, the values in the right subtree of a node are generally:",
+        options: {
+          A: "Less than the node",
+          B: "Greater than the node",
+          C: "Always zero",
+          D: "Always equal to the root"
+        },
+        answer: "B",
+        explanation: "Every key in a node's right subtree is greater than the node's key."
+      },
+      {
+        id: "U5-Q3", unit: 5, qNo: 3,
+        question: "Which traversal of a Binary Search Tree gives the elements in sorted order?",
+        options: { A: "Preorder", B: "Postorder", C: "Inorder", D: "Level order" },
+        answer: "C",
+        explanation: "Inorder traversal (Left-Root-Right) visits BST keys in ascending sorted order."
+      },
+      {
+        id: "U5-Q4", unit: 5, qNo: 4,
+        question: "Which node is inserted first while constructing a Binary Search Tree?",
+        options: { A: "Leaf node", B: "Root node", C: "Smallest node", D: "Largest node" },
+        answer: "B",
+        explanation: "The very first key inserted into an empty BST becomes the root node."
+      },
+      {
+        id: "U5-Q5", unit: 5, qNo: 5,
+        question: "An expression tree is mainly used to represent:",
+        options: {
+          A: "Arithmetic expressions",
+          B: "Graph edges",
+          C: "Hash tables",
+          D: "Linked lists"
+        },
+        answer: "A",
+        explanation: "Expression trees hierarchically represent arithmetic/algebraic expressions with operators at internal nodes and operands at leaves."
+      },
+      {
+        id: "U5-Q6", unit: 5, qNo: 6,
+        question: "In an expression tree, the leaf nodes normally contain:",
+        options: { A: "Operators", B: "Operands", C: "Pointers only", D: "Hash values" },
+        answer: "B",
+        explanation: "Operands (constants/variables) have no sub-expressions, so they sit at the leaf nodes."
+      },
+      {
+        id: "U5-Q7", unit: 5, qNo: 7,
+        question: "A graph consists mainly of:",
+        options: {
+          A: "Rows and columns",
+          B: "Vertices and edges",
+          C: "Roots and leaves",
+          D: "Keys and hash values"
+        },
+        answer: "B",
+        explanation: "Mathematically, a graph G = (V, E) consists of a set of vertices V and edges E."
+      },
+      {
+        id: "U5-Q8", unit: 5, qNo: 8,
+        question: "A graph in which edges have a direction is called a:",
+        options: {
+          A: "Undirected graph",
+          B: "Directed graph",
+          C: "Complete tree",
+          D: "Binary graph"
+        },
+        answer: "B",
+        explanation: "A graph whose edges are ordered pairs (u, v) with orientation is a directed graph (digraph)."
+      },
+      {
+        id: "U5-Q9", unit: 5, qNo: 9,
+        question: "Which matrix is commonly used to represent connections between vertices of a graph?",
+        options: {
+          A: "Identity matrix",
+          B: "Adjacency matrix",
+          C: "Diagonal matrix",
+          D: "Sparse polynomial matrix"
+        },
+        answer: "B",
+        explanation: "An adjacency matrix of size |V| × |V| stores whether an edge exists between each pair of vertices."
+      },
+      {
+        id: "U5-Q10", unit: 5, qNo: 10,
+        question: "The main purpose of a hash function is to:",
+        options: {
+          A: "Sort data",
+          B: "Convert a key into a table index",
+          C: "Traverse a tree",
+          D: "Delete a graph vertex"
+        },
+        answer: "B",
+        explanation: "A hash function maps a search key directly to an integer bucket/slot index in a hash table."
+      },
+      {
+        id: "U5-Q11", unit: 5, qNo: 11,
+        question: "While searching for a value in a BST, if the search value is smaller than the current node, the search continues in the:",
+        options: { A: "Right subtree", B: "Left subtree", C: "Root only", D: "Both subtrees" },
+        answer: "B",
+        explanation: "Because smaller values reside in the left subtree, the search moves to `current->left`."
+      },
+      {
+        id: "U5-Q12", unit: 5, qNo: 12,
+        question: "When inserting a new value into a BST, the new node is normally inserted as a:",
+        options: { A: "Root always", B: "Leaf node", C: "Parent of the root", D: "Random node" },
+        answer: "B",
+        explanation: "Standard BST insertion follows the search path down to a `NULL` link and attaches the new key as a leaf."
+      },
+      {
+        id: "U5-Q13", unit: 5, qNo: 13,
+        question: "A BST node having no children can be deleted by:",
+        options: {
+          A: "Simply removing the node",
+          B: "Replacing the complete tree",
+          C: "Deleting the root",
+          D: "Adding another child"
+        },
+        answer: "A",
+        explanation: "Deleting a leaf node (0 children) simply sets its parent's pointer to `NULL` and frees the node."
+      },
+      {
+        id: "U5-Q14", unit: 5, qNo: 14,
+        question: "Which traversal of an expression tree produces a postfix expression?",
+        options: { A: "Preorder", B: "Inorder", C: "Postorder", D: "Level order" },
+        answer: "C",
+        explanation: "Postorder traversal (Left-Right-Root) outputs operands before their operator, giving postfix (Reverse Polish) notation."
+      },
+      {
+        id: "U5-Q15", unit: 5, qNo: 15,
+        question: "Which traversal of an expression tree produces a prefix expression?",
+        options: { A: "Preorder", B: "Inorder", C: "Postorder", D: "Reverse inorder" },
+        answer: "A",
+        explanation: "Preorder traversal (Root-Left-Right) outputs the operator before its operands, giving prefix (Polish) notation."
+      },
+      {
+        id: "U5-Q16", unit: 5, qNo: 16,
+        question: "In an adjacency matrix for an unweighted graph, a value 1 generally indicates:",
+        options: {
+          A: "No connection",
+          B: "An edge exists",
+          C: "A vertex is deleted",
+          D: "The graph is empty"
+        },
+        answer: "B",
+        explanation: "`adj[i][j] = 1` indicates an edge connecting vertex `i` to vertex `j`, while `0` indicates no edge."
+      },
+      {
+        id: "U5-Q17", unit: 5, qNo: 17,
+        question: "In adjacency-list representation, each vertex maintains:",
+        options: {
+          A: "A list of its adjacent vertices",
+          B: "A complete matrix",
+          C: "Only its own value",
+          D: "A binary tree"
+        },
+        answer: "A",
+        explanation: "Each vertex has a linked list (or dynamic array) storing only its direct neighbors."
+      },
+      {
+        id: "U5-Q18", unit: 5, qNo: 18,
+        question: "When two different keys produce the same hash table index, it is called:",
+        options: { A: "Traversal", B: "Collision", C: "Recursion", D: "Sorting" },
+        answer: "B",
+        explanation: "A hash collision occurs when `k1 != k2` but `h(k1) == h(k2)`."
+      },
+      {
+        id: "U5-Q19", unit: 5, qNo: 19,
+        question: "Which technique handles hash collisions by storing collided elements in a linked list?",
+        options: {
+          A: "Chaining",
+          B: "Inorder traversal",
+          C: "Binary search",
+          D: "Matrix representation"
+        },
+        answer: "A",
+        explanation: "Separate chaining maintains a linked list at each bucket index to hold all keys hashing to that slot."
+      },
+      {
+        id: "U5-Q20", unit: 5, qNo: 20,
+        question: "In linear probing, when a collision occurs, the algorithm generally checks:",
+        options: {
+          A: "The root node",
+          B: "The next available table position",
+          C: "A random tree",
+          D: "The previous graph vertex only"
+        },
+        answer: "B",
+        explanation: "Linear probing sequentially inspects `(h(k) + 1) % size`, `(h(k) + 2) % size`, etc., until an empty slot is found."
+      },
+      {
+        id: "U5-Q21", unit: 5, qNo: 21,
+        question: "A BST contains 50, 30, 70, 20 and 40. What is the left child of 50?",
+        options: { A: "20", B: "30", C: "40", D: "70" },
+        answer: "B",
+        explanation: "50 is the root; 30 is inserted next and since `30 < 50`, it becomes the direct left child of 50."
+      },
+      {
+        id: "U5-Q22", unit: 5, qNo: 22,
+        question: "A BST contains 50, 30, 70, 20, 40, 60 and 80. What is its inorder traversal?",
+        options: {
+          A: "50, 30, 20, 40, 70, 60, 80",
+          B: "20, 30, 40, 50, 60, 70, 80",
+          C: "20, 40, 30, 60, 80, 70, 50",
+          D: "50, 70, 80, 60, 30, 40, 20"
+        },
+        answer: "B",
+        explanation: "Inorder traversal of any BST produces the keys in strictly ascending sorted order: `20, 30, 40, 50, 60, 70, 80`."
+      },
+      {
+        id: "U5-Q23", unit: 5, qNo: 23,
+        question: "When deleting a BST node having two children, it can be replaced by its:",
+        options: {
+          A: "Inorder successor or predecessor",
+          B: "Root only",
+          C: "Any random node",
+          D: "Left child only"
+        },
+        answer: "A",
+        explanation: "Replacing the node with either its inorder successor (smallest in right subtree) or inorder predecessor (largest in left subtree) preserves the BST property."
+      },
+      {
+        id: "U5-Q24", unit: 5, qNo: 24,
+        question: "For the expression (A+B)*C, what is the root of its expression tree?",
+        options: { A: "A", B: "+", C: "*", D: "C" },
+        answer: "C",
+        explanation: "Because `*` is evaluated last due to parentheses around `(A+B)`, `*` is the root of the expression tree."
+      },
+      {
+        id: "U5-Q25", unit: 5, qNo: 25,
+        question: "For the expression (A+B)*C, which is the postfix expression?",
+        options: { A: "+AB*C", B: "AB+C*", C: "ABC+*", D: "*+ABC" },
+        answer: "B",
+        explanation: "`(A+B)` becomes `AB+`, followed by `C` and `*` → `AB+C*`."
+      },
+      {
+        id: "U5-Q26", unit: 5, qNo: 26,
+        question: "For an undirected graph with vertices A, B and C, if edges are A-B and B-C, how many entries containing 1 appear in its adjacency matrix?",
+        options: { A: "2", B: "3", C: "4", D: "6" },
+        answer: "C",
+        explanation: "In an undirected graph, each edge sets two symmetric entries to 1: `(A,B), (B,A)` and `(B,C), (C,B)` = 4 ones."
+      },
+      {
+        id: "U5-Q27", unit: 5, qNo: 27,
+        question: "Which graph representation is generally more memory-efficient for a graph having very few edges?",
+        options: {
+          A: "Adjacency matrix",
+          B: "Adjacency list",
+          C: "Full matrix only",
+          D: "Binary tree representation"
+        },
+        answer: "B",
+        explanation: "An adjacency list uses O(V + E) space instead of O(V^2), making it far more memory-efficient for sparse graphs."
+      },
+      {
+        id: "U5-Q28", unit: 5, qNo: 28,
+        question: "A hash table has size 10 and uses h(k) = k % 10. At which index will key 37 be stored if there is no collision?",
+        options: { A: "3", B: "7", C: "10", D: "37" },
+        answer: "B",
+        explanation: "`h(37) = 37 % 10 = 7`."
+      },
+      {
+        id: "U5-Q29", unit: 5, qNo: 29,
+        question: "A hash table of size 10 uses h(k) = k % 10. Keys 25 and 35 both map to index 5. This situation is called:",
+        options: { A: "Overflow", B: "Collision", C: "Traversal", D: "Underflow" },
+        answer: "B",
+        explanation: "Two distinct keys (25 and 35) hashing to the same slot (index 5) is a hash collision."
+      },
+      {
+        id: "U5-Q30", unit: 5, qNo: 30,
+        question: "A hash table uses h(k) = k % 10 with linear probing. If index 5 is occupied when key 25 is inserted, which position is checked next?",
+        options: { A: "4", B: "5 again", C: "6", D: "0" },
+        answer: "C",
+        explanation: "Linear probing checks the next sequential index: `(5 + 1) % 10 = 6`."
+      }
+    ];
+
+    // =========================================================================
+    // 2. STATE & LOCALSTORAGE PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEYS = {
+      BANK: "cse201_ds_question_bank_v1",
+      PROGRESS: "cse201_ds_progress_v1",
+      THEME: "cse201_ds_theme_v1"
+    };
+
+    // Persist full question bank in localStorage so it remains available offline/reopen
+    try {
+      if (!localStorage.getItem(STORAGE_KEYS.BANK)) {
+        localStorage.setItem(STORAGE_KEYS.BANK, JSON.stringify(QUESTION_BANK));
+      }
+    } catch (e) {
+      console.warn("LocalStorage bank caching skipped:", e);
+    }
+
+    // Persistent user progress structure
+    let userProgress = {
+      masteredIds: [],   // IDs of questions answered correctly
+      incorrectIds: [],  // IDs of questions currently in the incorrect review pool
+      totalAttempts: 0,
+      totalCorrect: 0
+    };
+
+    function loadProgress() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEYS.PROGRESS);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          userProgress = {
+            masteredIds: Array.isArray(parsed.masteredIds) ? parsed.masteredIds : [],
+            incorrectIds: Array.isArray(parsed.incorrectIds) ? parsed.incorrectIds : [],
+            totalAttempts: Number(parsed.totalAttempts) || 0,
+            totalCorrect: Number(parsed.totalCorrect) || 0
+          };
+        }
+      } catch (e) {
+        console.warn("Failed to load progress:", e);
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.PROGRESS, JSON.stringify(userProgress));
+      } catch (e) {
+        console.warn("Failed to save progress:", e);
+      }
+    }
+
+    // Active quiz session state
+    let session = {
+      mode: "unit-1",
+      title: "",
+      questions: [],
+      currentIndex: 0,
+      userAnswers: {} // map of question.id -> "A" | "B" | "C" | "D"
+    };
+
+    // =========================================================================
+    // 3. THEME MANAGEMENT (LIGHT / DARK MODE)
+    // =========================================================================
+    function initTheme() {
+      let theme = "light";
+      try {
+        const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME);
+        if (savedTheme === "dark" || savedTheme === "light") {
+          theme = savedTheme;
+        } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          theme = "dark";
+        }
+      } catch (e) {}
+      applyTheme(theme);
+    }
+
+    function applyTheme(theme) {
+      const html = document.documentElement;
+      const sunIcon = document.getElementById("sunIcon");
+      const moonIcon = document.getElementById("moonIcon");
+      if (theme === "dark") {
+        html.classList.add("dark");
+        sunIcon.classList.remove("hidden");
+        moonIcon.classList.add("hidden");
+      } else {
+        html.classList.remove("dark");
+        sunIcon.classList.add("hidden");
+        moonIcon.classList.remove("hidden");
+      }
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.contains("dark");
+      const next = isDark ? "light" : "dark";
+      applyTheme(next);
+      try {
+        localStorage.setItem(STORAGE_KEYS.THEME, next);
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 4. HOME DASHBOARD RENDERING
+    // =========================================================================
+    function renderHome() {
+      // Update top stats
+      const masteredCount = userProgress.masteredIds.length;
+      const incorrectCount = userProgress.incorrectIds.length;
+      const accuracy = userProgress.totalAttempts > 0
+        ? Math.round((userProgress.totalCorrect / userProgress.totalAttempts) * 100)
+        : 0;
+
+      document.getElementById("statMastered").textContent = `${masteredCount}/150`;
+      document.getElementById("statAccuracy").textContent = `${accuracy}%`;
+      document.getElementById("statIncorrect").textContent = `${incorrectCount}`;
+
+      // Update Retry Incorrect button
+      const retryBtn = document.getElementById("homeRetryIncorrectBtn");
+      document.getElementById("retryCountBadge").textContent = incorrectCount;
+      retryBtn.disabled = incorrectCount === 0;
+
+      // Render Unit Cards 1 to 5
+      const container = document.getElementById("unitCardsContainer");
+      container.innerHTML = "";
+
+      for (let u = 1; u <= 5; u++) {
+        const unitQs = QUESTION_BANK.filter(q => q.unit === u);
+        const unitMastered = unitQs.filter(q => userProgress.masteredIds.includes(q.id)).length;
+        const pct = Math.round((unitMastered / unitQs.length) * 100);
+
+        const card = document.createElement("button");
+        card.onclick = () => startQuiz(`unit-${u}`);
+        card.className = "w-full p-4 rounded-2xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800/80 border border-slate-200 dark:border-slate-800 active:scale-[0.99] shadow-sm transition text-left flex items-center justify-between gap-3";
+        card.innerHTML = `
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 text-xs font-bold rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">
+                Unit ${u}
+              </span>
+              <span class="text-xs text-slate-500 dark:text-slate-400">${unitMastered}/${unitQs.length} mastered</span>
+            </div>
+            <div class="font-bold text-sm sm:text-base text-slate-900 dark:text-white mt-1 truncate">
+              ${UNIT_META[u].short}
+            </div>
+            <div class="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mt-2.5">
+              <div class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="text-xs font-semibold text-slate-400">30 Qs</span>
+            <span class="text-lg font-bold text-indigo-600 dark:text-indigo-400">→</span>
+          </div>
+        `;
+        container.appendChild(card);
+      }
+    }
+
+    // =========================================================================
+    // 5. QUIZ INITIALIZATION & NAVIGATION
+    // =========================================================================
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startQuiz(mode) {
+      let selectedQs = [];
+      let title = "";
+
+      if (mode.startsWith("unit-")) {
+        const u = parseInt(mode.split("-")[1], 10);
+        selectedQs = QUESTION_BANK.filter(q => q.unit === u);
+        title = `Unit ${u}: ${UNIT_META[u].short}`;
+      } else if (mode === "all") {
+        selectedQs = [...QUESTION_BANK];
+        title = "All Units Practice (150 Qs)";
+      } else if (mode === "random") {
+        selectedQs = shuffleArray(QUESTION_BANK);
+        title = "Random Quiz (150 Qs)";
+      } else if (mode === "mock") {
+        selectedQs = shuffleArray(QUESTION_BANK).slice(0, 20);
+        title = "Mock Test (20 Qs)";
+      } else if (mode === "incorrect") {
+        selectedQs = QUESTION_BANK.filter(q => userProgress.incorrectIds.includes(q.id));
+        if (selectedQs.length === 0) {
+          showToast("No incorrect questions to practice right now!");
+          return;
+        }
+        title = `Retry Incorrect (${selectedQs.length} Qs)`;
+      }
+
+      session = {
+        mode,
+        title,
+        questions: selectedQs,
+        currentIndex: 0,
+        userAnswers: {}
+      };
+
+      switchView("quiz");
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function restartCurrentQuiz() {
+      startQuiz(session.mode);
+    }
+
+    function retrySessionIncorrect() {
+      const wrongInSession = session.questions.filter(q => {
+        const ans = session.userAnswers[q.id];
+        return ans && ans !== q.answer;
+      });
+      const pool = wrongInSession.length > 0
+        ? wrongInSession
+        : QUESTION_BANK.filter(q => userProgress.incorrectIds.includes(q.id));
+
+      if (pool.length === 0) {
+        showToast("Great job! No incorrect questions left to retry.");
+        return;
+      }
+
+      session = {
+        mode: "incorrect",
+        title: `Retry Incorrect (${pool.length} Qs)`,
+        questions: pool,
+        currentIndex: 0,
+        userAnswers: {}
+      };
+      switchView("quiz");
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Format question text cleanly, converting ```code``` blocks into styled <pre> blocks
+    function formatQuestionHTML(rawText) {
+      const parts = rawText.split(/```/);
+      return parts.map((part, idx) => {
+        if (idx % 2 === 1) {
+          return `<pre class="my-3 p-3.5 rounded-xl bg-slate-100 dark:bg-slate-800/90 text-xs sm:text-sm font-mono overflow-x-auto border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 leading-relaxed">${escapeHtml(part.trim())}</pre>`;
+        }
+        return `<span>${escapeHtml(part)}</span>`;
+      }).join("");
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderQuestion() {
+      const total = session.questions.length;
+      const idx = session.currentIndex;
+      const q = session.questions[idx];
+      const chosen = session.userAnswers[q.id]; // undefined if not yet answered
+
+      // Header & Progress updates
+      document.getElementById("quizModeBadge").textContent = session.title;
+      document.getElementById("currentQIndexText").textContent = idx + 1;
+      document.getElementById("totalQCountText").textContent = total;
+      document.getElementById("sourceRefBadge").textContent = `Unit ${q.unit} • Q${q.qNo}`;
+
+      const answeredCount = Object.keys(session.userAnswers).length;
+      let correctCount = 0;
+      for (const qItem of session.questions) {
+        if (session.userAnswers[qItem.id] === qItem.answer) correctCount++;
+      }
+
+      const progressPct = Math.round((answeredCount / total) * 100);
+      document.getElementById("quizProgressBar").style.width = `${progressPct}%`;
+      document.getElementById("answeredCountText").textContent = `${answeredCount} of ${total} answered`;
+      document.getElementById("liveScoreText").textContent = `Score: ${correctCount}`;
+
+      // Render Question
+      document.getElementById("questionContent").innerHTML = formatQuestionHTML(q.question);
+
+      // Render Options A, B, C, D
+      const optionsContainer = document.getElementById("optionsContainer");
+      optionsContainer.innerHTML = "";
+
+      ["A", "B", "C", "D"].forEach(optKey => {
+        const optText = q.options[optKey];
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.disabled = Boolean(chosen);
+
+        let baseClasses = "w-full p-3.5 sm:p-4 rounded-xl border text-left flex items-start gap-3 transition min-h-[52px] ";
+        let badgeClasses = "w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 ";
+
+        if (!chosen) {
+          // Unanswered interactive state
+          baseClasses += "bg-slate-50/70 dark:bg-slate-800/50 border-slate-200 dark:border-slate-700 hover:border-indigo-500 dark:hover:border-indigo-400 hover:bg-indigo-50/50 dark:hover:bg-indigo-950/30 active:scale-[0.99]";
+          badgeClasses += "bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-600";
+          btn.onclick = () => selectOption(optKey);
+        } else {
+          // Answered state (instant feedback)
+          if (optKey === q.answer) {
+            baseClasses += "bg-emerald-50 dark:bg-emerald-950/50 border-emerald-500 text-emerald-950 dark:text-emerald-100 font-medium";
+            badgeClasses += "bg-emerald-600 text-white";
+          } else if (optKey === chosen && chosen !== q.answer) {
+            baseClasses += "bg-rose-50 dark:bg-rose-950/50 border-rose-500 text-rose-950 dark:text-rose-100";
+            badgeClasses += "bg-rose-600 text-white";
+          } else {
+            baseClasses += "bg-slate-50/40 dark:bg-slate-900/40 border-slate-200/70 dark:border-slate-800 opacity-60";
+            badgeClasses += "bg-slate-200 dark:bg-slate-800 text-slate-500";
+          }
+        }
+
+        btn.className = baseClasses;
+        btn.innerHTML = `
+          <span class="${badgeClasses}">${optKey}</span>
+          <span class="text-sm sm:text-base leading-snug pt-0.5 break-words flex-1">${escapeHtml(optText)}</span>
+        `;
+        optionsContainer.appendChild(btn);
+      });
+
+      // Render Instant Feedback & Explanation Box
+      const feedbackBox = document.getElementById("feedbackBox");
+      const feedbackStatus = document.getElementById("feedbackStatus");
+      const feedbackExplanation = document.getElementById("feedbackExplanation");
+
+      if (chosen) {
+        feedbackBox.classList.remove("hidden");
+        const isCorrect = chosen === q.answer;
+        if (isCorrect) {
+          feedbackBox.className = "rounded-xl p-4 border text-sm leading-relaxed space-y-1.5 bg-emerald-50/90 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800/70";
+          feedbackStatus.className = "font-bold text-base flex items-center gap-2 text-emerald-700 dark:text-emerald-300";
+          feedbackStatus.innerHTML = `<span>✅ Correct!</span>`;
+        } else {
+          feedbackBox.className = "rounded-xl p-4 border text-sm leading-relaxed space-y-1.5 bg-rose-50/90 dark:bg-rose-950/40 border-rose-200 dark:border-rose-800/70";
+          feedbackStatus.className = "font-bold text-base flex items-center gap-2 text-rose-700 dark:text-rose-300";
+          feedbackStatus.innerHTML = `<span>❌ Incorrect — Correct Answer: Option ${q.answer}</span>`;
+        }
+        feedbackExplanation.textContent = q.explanation;
+      } else {
+        feedbackBox.classList.add("hidden");
+      }
+
+      // Navigation buttons state
+      document.getElementById("prevBtn").disabled = idx === 0;
+      const nextBtn = document.getElementById("nextBtn");
+      if (idx === total - 1) {
+        nextBtn.textContent = "Finish & View Results ✓";
+        nextBtn.className = "flex-1 py-3 px-4 rounded-xl font-semibold text-sm bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition min-h-[48px]";
+      } else {
+        nextBtn.textContent = "Next →";
+        nextBtn.className = "flex-1 py-3 px-4 rounded-xl font-semibold text-sm bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition min-h-[48px]";
+      }
+    }
+
+    function selectOption(optKey) {
+      const q = session.questions[session.currentIndex];
+      if (session.userAnswers[q.id]) return; // Already answered
+
+      session.userAnswers[q.id] = optKey;
+      const isCorrect = optKey === q.answer;
+
+      // Update persistent progress stats
+      userProgress.totalAttempts += 1;
+      if (isCorrect) {
+        userProgress.totalCorrect += 1;
+        if (!userProgress.masteredIds.includes(q.id)) {
+          userProgress.masteredIds.push(q.id);
+        }
+        // Remove from incorrect list if mastered now
+        userProgress.incorrectIds = userProgress.incorrectIds.filter(id => id !== q.id);
+      } else {
+        if (!userProgress.incorrectIds.includes(q.id)) {
+          userProgress.incorrectIds.push(q.id);
+        }
+      }
+      saveProgress();
+      renderQuestion();
+    }
+
+    function prevQuestion() {
+      if (session.currentIndex > 0) {
+        session.currentIndex--;
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    function nextQuestion() {
+      if (session.currentIndex < session.questions.length - 1) {
+        session.currentIndex++;
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        finishQuiz();
+      }
+    }
+
+    // =========================================================================
+    // 6. RESULTS CALCULATION & REVIEW RENDERING
+    // =========================================================================
+    function finishQuiz() {
+      const total = session.questions.length;
+      let correct = 0;
+      let incorrect = 0;
+      let unanswered = 0;
+      const missedList = [];
+
+      for (const q of session.questions) {
+        const ans = session.userAnswers[q.id];
+        if (!ans) {
+          unanswered++;
+          missedList.push({ q, userAns: null });
+        } else if (ans === q.answer) {
+          correct++;
+        } else {
+          incorrect++;
+          missedList.push({ q, userAns: ans });
+        }
+      }
+
+      const attempted = correct + incorrect;
+      const percentage = total > 0 ? Math.round((correct / total) * 100) : 0;
+      const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+
+      document.getElementById("resultModeTitle").textContent = `${session.title} — Results`;
+      document.getElementById("resScore").textContent = `${correct} / ${total}`;
+      document.getElementById("resPercentage").textContent = `${percentage}%`;
+      document.getElementById("resTotal").textContent = total;
+      document.getElementById("resCorrect").textContent = correct;
+      document.getElementById("resIncorrect").textContent = incorrect;
+      document.getElementById("resUnanswered").textContent = unanswered;
+      document.getElementById("resAccuracy").textContent = `${accuracy}% (${correct}/${attempted} attempted)`;
+
+      // Enable/disable Retry Incorrect button
+      const retryBtn = document.getElementById("resultRetryWrongBtn");
+      if (incorrect > 0 || userProgress.incorrectIds.length > 0) {
+        retryBtn.classList.remove("hidden");
+      } else {
+        retryBtn.classList.add("hidden");
+      }
+
+      // Render Missed / Unanswered List
+      const reviewSection = document.getElementById("reviewSection");
+      const reviewList = document.getElementById("reviewListContainer");
+      reviewList.innerHTML = "";
+
+      if (missedList.length === 0) {
+        reviewSection.classList.remove("hidden");
+        document.getElementById("reviewHeading").textContent = "Perfect Score!";
+        reviewList.innerHTML = `
+          <div class="p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-center text-sm text-emerald-800 dark:text-emerald-200 font-medium">
+            🎉 Outstanding! You answered every single question in this quiz correctly.
+          </div>
+        `;
+      } else {
+        reviewSection.classList.remove("hidden");
+        document.getElementById("reviewHeading").textContent = `Review Incorrect & Unanswered (${missedList.length})`;
+
+        missedList.forEach(({ q, userAns }) => {
+          const item = document.createElement("div");
+          item.className = "p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-2.5";
+
+          const statusTag = userAns
+            ? `<span class="px-2 py-0.5 text-xs font-bold rounded-md bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300">Your Answer: ${userAns} (${escapeHtml(q.options[userAns])})</span>`
+            : `<span class="px-2 py-0.5 text-xs font-bold rounded-md bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300">Unanswered</span>`;
+
+          item.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+              <span class="font-bold text-indigo-600 dark:text-indigo-400">Unit ${q.unit} • Question ${q.qNo}</span>
+              ${statusTag}
+            </div>
+            <div class="text-sm sm:text-base font-semibold text-slate-900 dark:text-slate-100">
+              ${formatQuestionHTML(q.question)}
+            </div>
+            <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 text-xs sm:text-sm space-y-1">
+              <div class="font-bold text-emerald-700 dark:text-emerald-300">
+                ✓ Correct Answer: ${q.answer}. ${escapeHtml(q.options[q.answer])}
+              </div>
+              <p class="text-slate-700 dark:text-slate-300 leading-relaxed">${escapeHtml(q.explanation)}</p>
+            </div>
+          `;
+          reviewList.appendChild(item);
+        });
+      }
+
+      switchView("results");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // =========================================================================
+    // 7. VIEW SWITCHING, MODALS & TOASTS
+    // =========================================================================
+    function switchView(viewName) {
+      const homeView = document.getElementById("homeView");
+      const quizView = document.getElementById("quizView");
+      const resultsView = document.getElementById("resultsView");
+      const quizBottomBar = document.getElementById("quizBottomBar");
+
+      homeView.classList.add("hidden");
+      quizView.classList.add("hidden");
+      resultsView.classList.add("hidden");
+      quizBottomBar.classList.add("hidden");
+
+      if (viewName === "home") {
+        renderHome();
+        homeView.classList.remove("hidden");
+      } else if (viewName === "quiz") {
+        quizView.classList.remove("hidden");
+        quizBottomBar.classList.remove("hidden");
+      } else if (viewName === "results") {
+        resultsView.classList.remove("hidden");
+      }
+    }
+
+    function goHome() {
+      switchView("home");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openResetModal() {
+      document.getElementById("resetModal").classList.remove("hidden");
+    }
+
+    function closeResetModal() {
+      document.getElementById("resetModal").classList.add("hidden");
+    }
+
+    function confirmResetProgress() {
+      userProgress = {
+        masteredIds: [],
+        incorrectIds: [],
+        totalAttempts: 0,
+        totalCorrect: 0
+      };
+      saveProgress();
+      closeResetModal();
+      renderHome();
+      showToast("Progress statistics have been reset.");
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 2800);
+    }
+
+    // =========================================================================
+    // 8. BOOTSTRAP APPLICATION
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      initTheme();
+      loadProgress();
+      renderHome();
+    });
+  </script>
+</body>
+</html>
